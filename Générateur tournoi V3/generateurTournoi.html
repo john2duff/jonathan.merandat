@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <meta charset="UTF-8">
-        <title>Générateur de tournoi de Badminton - Badlevier</title>
+        <title>Nouveau générateur de tournoi | Clubminton</title>
         
         <!-- Bootstrap CSS online -->
         <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
@@ -19,17 +19,7 @@
 
 
         <!-- Bootstrap CSS offline -->
-        <link rel="stylesheet" href="./bootstrap.min.css">
-        <script src="./jquery-3.5.1.slim.min.js"></script>
-        <script src="./jquery-ui.js"></script>
-        <script src="./popper.min.js"></script>
-        <script src="./bootstrap.min.js"></script>
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com">
-        <link href="./css2.css" rel="stylesheet">
-
-        <link rel="stylesheet" href="./generateurTournoi.css">
-        <script src="./generateurTournoi.js"></script>
+        <link rel="stylesheet" href="./redirection.css">
 
         <script>
           function openTab(evt, tab) {
@@ -79,7 +69,47 @@
           </script>
          
     </head>
-    <body onload="selectPage();">
+    <body>
+    <main class="redirect-screen" aria-labelledby="redirect-title">
+      <section class="redirect-content">
+        <a class="redirect-brand" href="https://clubminton.com" aria-label="Clubminton, accueil">
+          <img src="https://clubminton.com/logo.png" alt="">
+          <span>Clubminton</span>
+        </a>
+        <p class="redirect-eyebrow">NOUVEAU GÉNÉRATEUR</p>
+        <h1 id="redirect-title">Vous allez être redirigé vers Clubminton</h1>
+        <p class="redirect-message">Le nouveau générateur de tournoi de badminton est disponible gratuitement.</p>
+        <div class="redirect-timer" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="redirect-ring" aria-hidden="true"><span id="redirect-count">7</span></div>
+          <p>Redirection automatique dans <strong><span id="redirect-seconds">7</span> secondes</strong></p>
+        </div>
+        <a class="redirect-button" href="https://clubminton.com">Accéder maintenant <span aria-hidden="true">&#8594;</span></a>
+      </section>
+    </main>
+    <script>
+      (function () {
+        const destination = 'https://clubminton.com';
+        const duration = 7;
+        const deadline = Date.now() + duration * 1000;
+        const count = document.getElementById('redirect-count');
+        const seconds = document.getElementById('redirect-seconds');
+        const ring = document.querySelector('.redirect-ring');
+
+        function updateCountdown() {
+          const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+          count.textContent = remaining;
+          seconds.textContent = remaining;
+          ring.style.setProperty('--progress', `${(remaining / duration) * 100}%`);
+
+          if (remaining === 0) {
+            window.location.replace(destination);
+          }
+        }
+
+        updateCountdown();
+        window.setInterval(updateCountdown, 200);
+      }());
+    </script>
     <div id="announcement-bar" class="announcement-bar">
       <div class="announcement-inner">
         <div class="announcement-text">
